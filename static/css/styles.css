@@ -1,0 +1,51 @@
+/* Reset & basic */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial', sans-serif; }
+body { background-color:#111; color:#fff; }
+
+
+
+/* Header */
+header { background-color:#222; padding:15px 20px; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; }
+nav a { color:#fff; text-decoration:none; margin-left:15px; padding:5px 12px; border-radius:5px; transition:0.3s; }
+nav a:hover { background-color:#444; }
+
+/* Hero */
+.hero { position:relative; text-align:center; overflow:hidden; }
+.hero-bg { width:100%; height:400px; object-fit:cover; filter: brightness(0.6); }
+.hero-content { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); }
+.hero-content h1 { font-size:3em; margin-bottom:10px; }
+.hero-content p { font-size:1.2em; margin-bottom:20px; }
+.cta-row { display:flex; justify-content:center; gap:20px; }
+
+/* Buttons */
+.btn { background-color:#ff5722; color:#fff; padding:10px 25px; border-radius:5px; text-decoration:none; font-weight:bold; transition:0.3s; display:inline-block; }
+.btn:hover { background-color:#e64a19; }
+.btn.hollow { background-color:transparent; border:2px solid #ff5722; color:#ff5722; }
+.btn.hollow:hover { background-color:#ff5722; color:#fff; }
+
+/* Scroller */
+.scroller { display:flex; overflow-x:auto; padding:20px; background-color:#222; color:#fff; gap:30px; scroll-behavior:smooth; margin-top:20px; border-radius:10px; }
+.scroll-item { flex:0 0 auto; background-color:#333; padding:20px 40px; border-radius:10px; white-space:nowrap; }
+
+/* Forms */
+.form-container { max-width:400px; margin:40px auto; padding:30px; background-color:#1a1a1a; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.5); }
+.form-container h2 { margin-bottom:20px; text-align:center; }
+.form-container input { width:100%; padding:10px; margin-bottom:15px; border-radius:5px; border:none; background-color:#333; color:#fff; }
+.form-container input::placeholder { color:#ccc; }
+.form-container button { width:100%; }
+
+/* User actions in dashboard */
+.user-actions { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+
+/* Footer */
+footer { background-color:#222; color:#fff; text-align:center; padding:10px 0; margin-top:40px; }
+
+/* Flash messages */
+.flash-messages { padding:10px 20px; }
+.flash { padding:10px 15px; border-radius:5px; margin-bottom:10px; }
+.flash.error { background-color:#f44336; color:#fff; }
+.flash.success { background-color:#4caf50; color:#fff; }
+.flash.warning { background-color:#ff9800; color:#fff; }
+.flash.info { background-color:#2196f3; color:#fff; }
+
