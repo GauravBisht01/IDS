@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IDS Analysis Dashboard</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #0d1117;
+        color: #fff;
+    }
+
+    /* Banner */
+    .hero {
+        background: linear-gradient(to bottom, rgba(0,0,0,0.5), #0d1117),
+                    url("https://i.imgur.com/ETMrI7E.jpeg") center/cover no-repeat;
+        height: 28vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 0 0 15px #000;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+        font-weight: 700;
+    }
+
+    /* Stats row */
+    .stats-row {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: -40px;
+        flex-wrap: wrap;
+    }
+
+    .stat-card {
+        background: #161b22;
+        padding: 20px 25px;
+        border-radius: 12px;
+        width: 240px;
+        text-align: center;
+        box-shadow: 0 0 18px rgba(0,0,0,0.5);
+        border: 1px solid #1f2630;
+    }
+
+    .stat-card h3 {
+        margin: 0;
+        font-size: 1.4rem;
+        color: #f1c40f;
+    }
+
+    .stat-card p {
+        margin-top: 8px;
+        font-size: 0.95rem;
+        color: #bbb;
+    }
+
+    /* Table */
+    .container {
+        padding: 40px;
+        max-width: 1300px;
+        margin: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #161b22;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 18px rgba(0,0,0,0.5);
+    }
+
+    th, td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #1f2630;
+    }
+
+    th {
+        background: #1a2029;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+
+    tr:hover {
+        background: #1f2933;
+    }
+
+    /* Severity Colors */
+    .sev-low { color: #7bd88f; }
+    .sev-medium { color: #f1c40f; }
+    .sev-high { color: #ff6b6b; }
+
+    /* Event badge */
+    .event-badge {
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 0.85rem;
+        text-align: center;
+        display: inline-block;
+    }
+
+    .success { background: #198754; color: #fff; }
+    .fail { background: #e63946; color: #fff; }
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>Intrusion Detection Dashboard</h1>
+</div>
+
+<!-- Stats -->
+<div class="stats-row">
+    <div class="stat-card">
+        <h3>{{ total_logs }}</h3>
+        <p>Total Logs Recorded</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_failed }}</h3>
+        <p>Failed Attempts</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_success }}</h3>
+        <p>Successful Attempts</p>
+    </div>
+</div>
+
+<div class="container">
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Timestamp</th>
+    <th>IP</th>
+    <th>Event</th>
+    <th>Severity</th>
+    <th>Technique</th>
+    <th>Risk</th>
+    <th>Details</th>
+</tr>
+
+{% for r in rows %}
+<tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.ts | datetime }}</td>
+    <td>{{ r.ip }}</td>
+
+    <td>
+        {% if "success" in r.event_type %}
+        <span class="event-badge success">{{ r.event_type }}</span>
+        {% else %}
+        <span class="event-badge fail">{{ r.event_type }}</span>
+        {% endif %}
+    </td>
+
+    <td class="
+        {% if r.severity == 'low' %} sev-low
+        {% elif r.severity == 'medium' %} sev-medium
+        {% else %} sev-high
+        {% endif %}
+    ">
+        {{ r.severity }}
+    </td>
+
+    <td>{{ r.technique }}</td>
+    <td>{{ r.risk_score }}</td>
+    <td>{{ r.detail }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Logs{% endblock %}
+{% block content %}
+<div class="card page-card">
+  <h2>Honeypot / IDS Logs</h2>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Source</th><th>Path</th><th>IP</th><th>Details</th><th>When</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.source }}</td>
+        <td>{{ r.path }}</td>
+        <td>{{ r.ip }}</td>
+        <td title="{{ r.details }}">{{ r.details[:60] if r.details else r.params[:60] }}</td>
+        <td>{{ r.created_at }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
